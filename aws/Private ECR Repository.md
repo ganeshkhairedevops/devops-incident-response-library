@@ -14,9 +14,9 @@ The DevOps team needs to:
 
 | Attribute       | Value                                                       |
 | --------------- | ----------------------------------------------------------- |
-| Repository Name | `nautilus-ecr`                                              |
+| Repository Name | `image-ecr`                                              |
 | Region          | `us-east-1`                                                 |
-| Repository URI  | `130975976463.dkr.ecr.us-east-1.amazonaws.com/nautilus-ecr` |
+| Repository URI  | `130289976483.abe.ecr.us-east-1.amazonaws.com/image-ecr` |
 
 ---
 
@@ -24,7 +24,7 @@ The DevOps team needs to:
 
 ```bash
 aws ecr create-repository \
-  --repository-name nautilus-ecr \
+  --repository-name image-ecr \
   --region us-east-1
 ```
 
@@ -34,7 +34,7 @@ aws ecr create-repository \
 
 ```bash
 aws ecr get-login-password --region us-east-1 | \
-docker login --username AWS --password-stdin 130975976463.dkr.ecr.us-east-1.amazonaws.com
+docker login --username AWS --password-stdin 130289976483.abe.ecr.us-east-1.amazonaws.com
 ```
 
 Expected output:
@@ -56,7 +56,7 @@ cd /root/pyapp
 Build the image:
 
 ```bash
-docker build -t nautilus-ecr .
+docker build -t image-ecr .
 ```
 
 ---
@@ -64,8 +64,8 @@ docker build -t nautilus-ecr .
 # 🏷️ Step 4: Tag the Image
 
 ```bash
-docker tag nautilus-ecr:latest \
-130975976463.dkr.ecr.us-east-1.amazonaws.com/nautilus-ecr:latest
+docker tag image-ecr:latest \
+130289976483.abe.ecr.us-east-1.amazonaws.com/image-ecr:latest
 ```
 
 ---
@@ -73,7 +73,7 @@ docker tag nautilus-ecr:latest \
 # 🚀 Step 5: Push Image to ECR
 
 ```bash
-docker push 130975976463.dkr.ecr.us-east-1.amazonaws.com/nautilus-ecr:latest
+docker push 130289976483.abe.ecr.us-east-1.amazonaws.com/image-ecr:latest
 ```
 
 ---
@@ -82,7 +82,7 @@ docker push 130975976463.dkr.ecr.us-east-1.amazonaws.com/nautilus-ecr:latest
 
 ```bash
 aws ecr list-images \
---repository-name nautilus-ecr \
+--repository-name image-ecr \
 --region us-east-1
 ```
 
@@ -106,10 +106,10 @@ Expected output:
 Dockerfile (/root/pyapp)
         │
         ▼
-Docker Image (nautilus-ecr:latest)
+Docker Image (image-ecr:latest)
         │
         ▼
-Amazon ECR (nautilus-ecr)
+Amazon ECR (image-ecr)
 ```
 
 ---
