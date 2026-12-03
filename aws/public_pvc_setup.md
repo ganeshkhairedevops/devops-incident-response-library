@@ -138,7 +138,7 @@ Go to:
 EC2 → Launch Instance
 
 - Name: datacenter-pub-ec2  
-- AMI: Ubuntu  
+- AMI: Ubuntu
 - Instance Type: t3.micro  
 
 ### Network Settings
